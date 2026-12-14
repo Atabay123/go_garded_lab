@@ -1,13 +1,15 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Atabay Atabaev 251ADB244
+// Google Gemini <https://share.gemini.google/itD1YSUG7gcZ>
 
 package main
 
+import "math"
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Atabay"
+	StudentSurname = "Atabaev"
+	StudentID      = "251ADB244"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,8 +18,15 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	if n <= 16 {
+		return 4
+	}
+	count := int(math.Ceil(math.Sqrt(float64(n)))) //i used Google Gemini here, it adviced me to use math.Ceil
+	if count < 4 {
+		return 4
+	}
+
+	return count
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
