@@ -54,7 +54,7 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
-func MergeTwo(a, b []int) []int {//asked Google Gemini for some ideas
+func MergeTwo(a, b []int) []int { //asked Google Gemini for some ideas
 	merged := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
 
@@ -75,8 +75,31 @@ func MergeTwo(a, b []int) []int {//asked Google Gemini for some ideas
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return nil
+	}
+
+	if len(chunks) == 1 {
+		out := make([]int, len(chunks[0]))
+		copy(out, chunks[0])
+		return out
+	}
+
+	current := make([][]int, len(chunks))
+	copy(current, chunks)
+
+	for len(current) > 1 {
+		next := make([][]int, 0, (len(current)+1)/2)
+		for i := 0; i < len(current); i += 2 {
+			if i+1 < len(current) {
+				next = append(next, MergeTwo(current[i], current[i+1]))
+			} else {
+				next = append(next, current[i])
+			}
+		}
+		current = next
+	}
+	return current[0]
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
