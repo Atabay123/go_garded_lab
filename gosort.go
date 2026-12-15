@@ -1,6 +1,5 @@
 // Atabay Atabaev 251ADB244
-// Google Gemini <https://share.gemini.google/itD1YSUG7gcZ>
-// Google Gemini <https://share.gemini.google/5599aCzjLwBU>
+//Resources used: Google Gemini <https://share.gemini.google/itD1YSUG7gcZ>    Google Gemini <https://share.gemini.google/5599aCzjLwBU>
 
 package main
 
